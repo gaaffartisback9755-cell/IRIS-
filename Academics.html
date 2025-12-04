@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academics - Iris English Academy📘</title>
+<link rel="icon" type="image/png" href="irislogo.png" />
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+body { background:#f2f2f2; }
+
+/* HEADER BAR */
+.header-bar { position: fixed; top:0; left:0; width:100%; height:80px; background-color: rgba(11,179,221,0.9); display:flex; align-items:center; justify-content:center; z-index:100; }
+.header-left-logos { position:absolute; left:20px; display:flex; align-items:center; gap:10px; }
+.header-left-logos img { height:40px; cursor:pointer; }
+.logo { display:flex; align-items:center; gap:12px; font-size:36px; font-weight:700; color:white; }
+.logo img { height:50px; }
+.header-buttons { position:absolute; right:20px; display:flex; align-items:center; gap:10px; }
+.header-buttons a, .header-buttons span { padding:6px 12px; border-radius:8px; font-size:18px; color:white; background-color:rgba(0,31,91,0.6); cursor:pointer; text-decoration:none; transition:0.3s; }
+.header-buttons a:hover, .header-buttons span:hover { background-color:rgba(0,31,91,0.9); transform:scale(1.05); }
+
+/* SIDEBAR */
+.sidebar { height:100%; width:0; position:fixed; top:0; left:0; background-color:rgba(0,0,0,0.95); overflow-x:hidden; transition:0.3s; padding-top:80px; z-index:200; }
+.sidebar a { padding:15px 30px; font-size:22px; color:white; text-decoration:none; display:block; text-align:center; margin:5px 15px; border-radius:8px; transition:0.3s; }
+.sidebar a:hover { background-color:rgba(255,255,255,0.2); }
+.sidebar .closebtn { position:absolute; top:20px; right:25px; }
+
+/* SEARCH BAR */
+.search-container { margin-top:100px; width:100%; display:flex; justify-content:center; }
+.search-container input { width:320px; padding:12px 15px; border-radius:8px; border:2px solid #0bb3dd; font-size:16px; }
+
+/* CONTENT */
+.content { max-width:1200px; margin:30px auto; padding:20px; }
+h1,h2,h3,p { text-align:center; margin-bottom:20px; }
+.image-row { display:flex; flex-wrap:wrap; gap:15px; justify-content:center; }
+.image-row img { max-width:220px; max-height:180px; width:auto; height:auto; object-fit:cover; border-radius:8px; cursor:pointer; transition: transform 0.3s; }
+.image-row img:hover { transform:scale(1.05); }
+
+#lightbox { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:999; flex-direction: column; }
+#lightbox img { max-width:90%; max-height:80%; border-radius:8px; }
+#lightbox-close, #lightbox-prev, #lightbox-next { position:absolute; color:white; font-size:50px; cursor:pointer; user-select:none; transition:0.2s; }
+#lightbox-close { top:20px; right:30px; }
+#lightbox-prev { top:50%; left:30px; transform:translateY(-50%); }
+#lightbox-next { top:50%; right:30px; transform:translateY(-50%); }
+#lightbox-close:hover, #lightbox-prev:hover, #lightbox-next:hover { color:#0bb3dd; }
+
+#noResults { display:none; text-align:center; font-size:20px; font-weight:bold; color:#555; margin-top:20px; }
+
+@media screen and (max-width:1024px){ .image-row img{ max-width:180px; max-height:140px; } }
+@media screen and (max-width:768px){ .image-row img{ max-width:150px; max-height:120px; } }
+@media screen and (max-width:480px){ .image-row img{ max-width:120px; max-height:100px; } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header-bar">
+    <div class="header-left-logos">
+        <a href="https://www.facebook.com/irisenglishacademyrapti" target="_blank"><img src="facebook.png"></a>
+        <a href="https://irisschool.edu.np/" target="_blank"><img src="iris.png"></a>
+    </div>
+    <div class="logo"><img src="irislogo.png"> IRIS</div>
+    <div class="header-buttons">
+        <a href="index.html">&#8592; Back</a>
+        <span onclick="openSidebar()">&#9776; Menu</span>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div id="mySidebar" class="sidebar">
+    <a href="javascript:void(0)" class="closebtn" onclick="closeSidebar()">&times;</a>
+    <a href="index.html">Home</a>
+    <a href="#">About Us</a>
+    <a href="#">Events</a>
+    <a href="Gallery.html">Gallery</a>
+    <a href="Academics.html">Academics</a>
+    <a href="#">Facilities</a>
+    <a href="#">Contact</a>
+</div>
+
+<!-- SEARCH -->
+<div class="search-container">
+    <input type="text" placeholder="Search Academics…" id="searchInput">
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+    <h1 class="search-text">Academics</h1>
+    <p class="search-text">Welcome to the Academics section of Iris English Academy. Explore subjects, curriculum, academic programs, teachers, and more.</p>
+    
+    <hr class="search-text" style="width:100%; margin:30px auto; border:1px solid #ccc;">
+    <h2 class="search-text">2025-29th Anniversary</h2>
+    <div class="image-row">
+      <img src="29th.jpg" data-keyword="anniversary">
+      <img src="29th1.jpg" data-keyword="anniversary">
+      <img src="29a.jpg" data-keyword="anniversary">
+      <img src="29th-.jpg" data-keyword="anniversary">
+      <img src="29th3.jpg" data-keyword="anniversary">
+      <img src="29t.jpg" data-keyword="anniversary">
+      <img src="29.jpg" data-keyword="anniversary">
+      <img src="29th...jpg" data-keyword="anniversary">
+      <img src="doctor.jpg" data-keyword="anniversary doctor">
+      <img src="ani.jpg" data-keyword="anniversary ani">
+    </div>
+
+    <hr class="search-text" style="width:100%; margin:30px auto; border:1px solid #ccc;">
+    <h3 class="search-text">2025-Picnic, Iris English Academy</h3>
+    <hr class="search-text" style="width:100%; margin:30px auto; border:1px solid #ccc;">
+    <div class="image-row">
+      <img src="pic.jpg" data-keyword="picnic">
+      <img src="pich.jpg" data-keyword="picnic">
+      <img src="picnic.jpg" data-keyword="picnic">
+      <img src="pico.jpg" data-keyword="picnic">
+      <img src="pico1.jpg" data-keyword="picnic">
+      <img src="picx.jpg" data-keyword="picnic">
+      <img src="tor.jpg" data-keyword="picnic">
+    </div>
+   
+    <hr class="search-text" style="width:100%; margin:30px auto; border:1px solid #ccc;">
+    <h3 class="search-text">2025-Tihar, Iris English Academy</h3>
+    <hr class="search-text" style="width:100%; margin:30px auto; border:1px solid #ccc;">
+    <div class="image-row">
+      <img src="ti.jpg" data-keyword="tihar">
+      <img src="tihar.jpg" data-keyword="tihar">
+      <img src="tihar1.jpg" data-keyword="tihar">
+      <img src="tihar2.jpg" data-keyword="tihar">
+      <img src="tihar3.jpg" data-keyword="tihar">
+      <img src="tihar4.jpg" data-keyword="tihar">
+      <img src="tihar5.jpg" data-keyword="tihar">
+    </div>
+    <hr class="search-text" style="width:100%; margin:30px auto; border:1px solid #ccc;">
+    <h4 style="font-size: 20px; text-align: center; "> <b>----------Thank-You----------</b>  </h4>
+    <div id="noResults">No results found</div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <span id="lightbox-close">&times;</span>
+  <span id="lightbox-prev">&#10094;</span>
+  <span id="lightbox-next">&#10095;</span>
+  <img id="lightbox-img" src="">
+</div>
+
+<script>
+/* SIDEBAR */
+function openSidebar() { document.getElementById("mySidebar").style.width = "250px"; }
+function closeSidebar() { document.getElementById("mySidebar").style.width = "0"; }
+
+/* LIGHTBOX */
+let images = Array.from(document.querySelectorAll('.image-row img'));
+let currentIndex = 0;
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeBtn = document.getElementById('lightbox-close');
+const prevBtn = document.getElementById('lightbox-prev');
+const nextBtn = document.getElementById('lightbox-next');
+const noResults = document.getElementById('noResults');
+const searchTexts = document.querySelectorAll('.search-text');
+
+function updateImagesArray() {
+  const searchValue = document.getElementById('searchInput').value.toLowerCase();
+  images = Array.from(document.querySelectorAll('.image-row img')).filter(img => {
+    const keyword = img.getAttribute('data-keyword').toLowerCase();
+    return keyword.includes(searchValue) && img.style.display !== 'none';
+  });
+}
+
+function openLightbox(index) {
+  currentIndex = index;
+  lightboxImg.src = images[currentIndex].src;
+  lightbox.style.display = 'flex';
+}
+
+images.forEach((img, i) => {
+  img.addEventListener('click', () => {
+    updateImagesArray();
+    const visibleIndex = images.indexOf(img);
+    if(visibleIndex >= 0) openLightbox(visibleIndex);
+  });
+});
+
+function showPrev() { currentIndex = (currentIndex - 1 + images.length) % images.length; lightboxImg.src = images[currentIndex].src; }
+function showNext() { currentIndex = (currentIndex + 1) % images.length; lightboxImg.src = images[currentIndex].src; }
+
+prevBtn.addEventListener('click', showPrev);
+nextBtn.addEventListener('click', showNext);
+closeBtn.addEventListener('click', ()=>{ lightbox.style.display='none'; });
+lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) lightbox.style.display='none'; });
+
+document.addEventListener('keydown', (e)=>{
+  if(lightbox.style.display==='flex'){
+    if(e.key==='ArrowLeft') showPrev();
+    if(e.key==='ArrowRight') showNext();
+    if(e.key==='Escape') lightbox.style.display='none';
+  }
+});
+
+/* SEARCH FUNCTIONALITY */
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', () => {
+  const value = searchInput.value.toLowerCase();
+  let found = false;
+  document.querySelectorAll('.image-row img').forEach(img => {
+    const keyword = img.getAttribute('data-keyword').toLowerCase();
+    if(keyword.includes(value)){
+      img.style.display = 'block';
+      found = true;
+    } else { img.style.display = 'none'; }
+  });
+
+  // Hide all text except images
+  searchTexts.forEach(el => el.style.display = value ? 'none' : 'block');
+
+  // Show No results if nothing matches
+  noResults.style.display = found ? 'none' : 'block';
+});
+</script>
+
+</body>
+</html>
